@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>App Matemática Básica</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            background-color: lightblue;
+            font-family: Arial;
+            margin: 0;
+        }
+
+        header {
+            background-color: blue;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .caja {
+            background-color: white;
+            width: 70%;
+            margin: auto;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        input, select, button {
+            width: 100%;
+            margin-top: 8px;
+            padding: 6px;
+        }
+
+        button {
+            background-color: green;
+            color: white;
+            border: none;
+        }
+
+        .resultado {
+            background-color: lightgray;
+            margin-top: 10px;
+            padding: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .caja {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>My Mathematics Mpp</h2>
+</header>
+
+<div class="caja">
+
+    <h3>Operaciones básicas</h3>
+
+    <input type="number" id="n1" placeholder="Número 1">
+    
+    <select id="op">
+        <option value="+">Suma</option>
+        <option value="-">Resta</option>
+        <option value="*">Multiplicación</option>
+        <option value="/">División</option>
+    </select>
+
+    <input type="number" id="n2" placeholder="Número 2">
+
+    <button onclick="calcular()">Calcular</button>
+
+    <div class="resultado" id="res1"></div>
+
+    <hr>
+
+    <h3>Ecuación ax + b = 0</h3>
+
+    <input type="number" id="a" placeholder="Valor de a">
+    <input type="number" id="b" placeholder="Valor de b">
+
+    <button onclick="resolver()">Resolver</button>
+
+    <div class="resultado" id="res2"></div>
+
+    <hr>
+
+    <h3>Notación científica</h3>
+
+    <input type="text" id="numeroCientifico" placeholder="Ejemplo: 3e5 o 300000">
+
+    <button onclick="aDecimal()">A decimal</button>
+    <button onclick="aCientifica()">A científica</button>
+
+    <div class="resultado" id="res3"></div>
+
+</div>
+
+<script>
+
+function calcular() {
+
+    var n1 = parseFloat(document.getElementById("n1").value);
+    var n2 = parseFloat(document.getElementById("n2").value);
+    var op = document.getElementById("op").value;
+    var r;
+
+    if (op == "+") {
+        r = n1 + n2;
+    } else if (op == "-") {
+        r = n1 - n2;
+    } else if (op == "*") {
+        r = n1 * n2;
+    } else if (op == "/") {
+        if (n2 == 0) {
+            document.getElementById("res1").innerHTML = "No se puede dividir entre 0";
+            return;
+        }
+        r = n1 / n2;
+    }
+
+    document.getElementById("res1").innerHTML = "Resultado: " + r;
+}
+
+function resolver() {
+
+    var a = parseFloat(document.getElementById("a").value);
+    var b = parseFloat(document.getElementById("b").value);
+
+    if (a == 0) {
+        document.getElementById("res2").innerHTML = "a no puede ser 0";
+        return;
+    }
+
+    var x = -b / a;
+
+    document.getElementById("res2").innerHTML = "x = " + x;
+}
+
+function aDecimal() {
+
+    var num = document.getElementById("numeroCientifico").value;
+    var r = Number(num);
+
+    document.getElementById("res3").innerHTML = "Decimal: " + r;
+}
+
+function aCientifica() {
+
+    var num = Number(document.getElementById("numeroCientifico").value);
+
+    if (isNaN(num)) {
+        document.getElementById("res3").innerHTML = "Número no válido";
+        return;
+    }
+
+    var r = num.toExponential();
+
+    document.getElementById("res3").innerHTML = "Científica: " + r;
+}
+
+</script>
+
+</body>
+</html>
+
+
